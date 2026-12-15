@@ -70,7 +70,8 @@ class CatalogControllerTests {
                     .andExpect(status().isOk())
                     .andExpect(jsonPath("$.cupos").value(0));
             mockMvc.perform(post("/api/catalog/cupos/reservar").contentType(MediaType.APPLICATION_JSON).content(cuerpo))
-                    .andExpect(status().isConflict());
+                    .andExpect(status().isConflict())
+                    .andExpect(jsonPath("$.message").value("Sin cupos de Prueba reserva HTTP en Providencia"));
             mockMvc.perform(post("/api/catalog/cupos/liberar").contentType(MediaType.APPLICATION_JSON).content(cuerpo))
                     .andExpect(status().isOk())
                     .andExpect(jsonPath("$.cupos").value(1));
